@@ -1,5 +1,6 @@
 import { Dialog, DialogClose } from './ui/Dialog'
-import { ProvisionalTag } from './ui/ProvisionalTag'
+import { settings } from '../config/settings'
+import { FiscalData } from './FiscalData'
 
 export type LegalKind = 'privacidad' | 'terminos'
 
@@ -33,12 +34,16 @@ export function LegalDialog({ kind, onClose }: { kind: LegalKind | null; onClose
         <DialogClose onClose={onClose} />
       </div>
       <div className="space-y-3 overflow-y-auto p-6 leading-relaxed text-ink-soft">
-        <p>
-          <ProvisionalTag /> <span className="text-sm">Texto provisional: debe ser revisado y completado con la información legal de la empresa.</span>
-        </p>
         {c.parrafos.map((p) => (
           <p key={p}>{p}</p>
         ))}
+        <h3 className="pt-3 text-base font-extrabold text-deep">
+          {kind === 'privacidad' ? 'Responsables del sitio' : 'Titulares del sitio'}
+        </h3>
+        <FiscalData tone="light" />
+        <p>
+          Consultas sobre {kind === 'privacidad' ? 'tus datos' : 'estos términos'}: {settings.contacto.email}
+        </p>
       </div>
     </Dialog>
   )

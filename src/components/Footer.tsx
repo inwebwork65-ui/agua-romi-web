@@ -4,6 +4,7 @@ import { settings } from '../config/settings'
 import { categorias } from '../data/categories'
 import { buildGeneralUrl } from '../lib/whatsapp'
 import { navLinks } from './Header'
+import { FiscalData } from './FiscalData'
 import { LegalDialog } from './LegalDialog'
 import type { LegalKind } from './LegalDialog'
 import { Logo } from './ui/Logo'
@@ -126,6 +127,13 @@ export function Footer({ onSelectCategory }: FooterProps) {
               </span>
             </li>
           </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/15">
+        <div className="container-page py-8">
+          <h3 className="mb-4 text-xs font-extrabold uppercase tracking-[0.2em] text-sky">Datos fiscales</h3>
+          <FiscalData />
         </div>
       </div>
 

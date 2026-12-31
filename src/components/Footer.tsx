@@ -4,7 +4,6 @@ import { settings } from '../config/settings'
 import { categorias } from '../data/categories'
 import { buildGeneralUrl } from '../lib/whatsapp'
 import { navLinks } from './Header'
-import { FiscalData } from './FiscalData'
 import { LegalDialog } from './LegalDialog'
 import type { LegalKind } from './LegalDialog'
 import { Logo } from './ui/Logo'
@@ -131,14 +130,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
       </div>
 
       <div className="border-t border-white/15">
-        <div className="container-page py-8">
-          <h3 className="mb-4 text-xs font-extrabold uppercase tracking-[0.2em] text-sky">Datos fiscales</h3>
-          <FiscalData />
-        </div>
-      </div>
-
-      <div className="border-t border-white/15">
-        <div className="container-page flex flex-col gap-4 py-6 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page flex flex-col gap-4 pb-24 pt-6 text-xs text-white/80 sm:pb-6 sm:pr-24 lg:flex-row lg:items-center lg:justify-between">
           <div className="space-y-1">
             <p>
               Planta habilitada · R.N.E. N° {habilitaciones.rne} · R.N.P.A. N° {habilitaciones.rnpa} · Controles {habilitaciones.autoridadCorta}
@@ -154,6 +146,11 @@ export function Footer({ onSelectCategory }: FooterProps) {
             <li>
               <button type="button" onClick={() => setLegal('terminos')} className={linkCls}>
                 Términos y condiciones
+              </button>
+            </li>
+            <li>
+              <button type="button" onClick={() => setLegal('fiscales')} className={linkCls}>
+                Datos fiscales
               </button>
             </li>
           </ul>

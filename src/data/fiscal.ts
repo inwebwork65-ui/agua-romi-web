@@ -1,5 +1,5 @@
 /**
- * DATOS FISCALES (se muestran en el pie de página y en los textos legales).
+ * DATOS FISCALES (se abren desde el enlace "Datos fiscales" del pie de página y figuran en los textos legales).
  * Copiados tal cual figuran en las constancias de ARCA (ex AFIP) para que coincidan
  * en la verificación de la empresa (por ejemplo, Meta). No modificar ni "corregir" la escritura.
  */

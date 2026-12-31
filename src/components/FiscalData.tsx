@@ -1,27 +1,41 @@
 import { datosFiscales } from '../data/fiscal'
 
-/** Datos fiscales de los titulares. `dark` para el pie de página, `light` para los textos legales. */
-export function FiscalData({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
-  const dark = tone === 'dark'
+/** Datos fiscales de los titulares, una ficha por persona. */
+export function FiscalData() {
   return (
-    <ul className={`grid gap-6 ${dark ? 'md:grid-cols-2 md:gap-10' : ''}`}>
-      {datosFiscales.map((d) => (
-        <li key={d.cuit} className={`text-xs leading-relaxed ${dark ? 'text-white/75' : 'text-ink-soft'}`}>
-          <p className={`text-sm font-extrabold ${dark ? 'text-white' : 'text-deep'}`}>{d.nombre}</p>
-          <p className="font-bold">CUIT: {d.cuit}</p>
-          <p>
-            {d.condicion} · Categoría {d.categoria}
-          </p>
-          <p>Domicilio: {d.domicilio.join(', ')}</p>
-          <p>Fecha de inicio: {d.fechaInicio}</p>
-          <p className="mt-1">Actividad:</p>
-          <ul>
-            {d.actividades.map((a) => (
-              <li key={a}>{a}</li>
-            ))}
-          </ul>
-        </li>
-      ))}
+    <ul className="space-y-4">
+      {datosFiscales.map((d) => {
+        const filas = [
+          ['CUIT', d.cuit],
+          ['Condición', d.condicion],
+          ['Categoría', d.categoria],
+          ['Domicilio', d.domicilio.join(', ')],
+          ['Fecha de inicio', d.fechaInicio],
+        ]
+        return (
+          <li key={d.cuit} className="rounded-xl border border-line bg-cloud p-4 sm:p-5">
+            <p className="text-base font-extrabold text-deep">{d.nombre}</p>
+            <dl className="mt-3 space-y-2 text-sm leading-snug">
+              {filas.map(([etiqueta, valor]) => (
+                <div key={etiqueta} className="grid gap-0.5 sm:grid-cols-[8.5rem_1fr] sm:gap-3">
+                  <dt className="font-bold text-deep">{etiqueta}</dt>
+                  <dd className="text-ink-soft">{valor}</dd>
+                </div>
+              ))}
+              <div className="grid gap-0.5 sm:grid-cols-[8.5rem_1fr] sm:gap-3">
+                <dt className="font-bold text-deep">Actividad</dt>
+                <dd className="text-ink-soft">
+                  {d.actividades.map((a) => (
+                    <span key={a} className="block">
+                      {a}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+          </li>
+        )
+      })}
     </ul>
   )
 }

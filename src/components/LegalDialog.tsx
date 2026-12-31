@@ -2,7 +2,7 @@ import { Dialog, DialogClose } from './ui/Dialog'
 import { settings } from '../config/settings'
 import { FiscalData } from './FiscalData'
 
-export type LegalKind = 'privacidad' | 'terminos'
+export type LegalKind = 'privacidad' | 'terminos' | 'fiscales'
 
 const content: Record<LegalKind, { titulo: string; parrafos: string[] }> = {
   privacidad: {
@@ -19,6 +19,10 @@ const content: Record<LegalKind, { titulo: string; parrafos: string[] }> = {
       'Los precios, la disponibilidad, las zonas y los horarios de entrega se confirman por WhatsApp. Las imágenes son ilustrativas.',
       'Un pedido enviado desde este sitio queda confirmado cuando Agua Romi lo responde por WhatsApp. Por ahora el sitio no procesa pagos en línea.',
     ],
+  },
+  fiscales: {
+    titulo: 'Datos fiscales',
+    parrafos: [],
   },
 }
 
@@ -37,13 +41,17 @@ export function LegalDialog({ kind, onClose }: { kind: LegalKind | null; onClose
         {c.parrafos.map((p) => (
           <p key={p}>{p}</p>
         ))}
-        <h3 className="pt-3 text-base font-extrabold text-deep">
-          {kind === 'privacidad' ? 'Responsables del sitio' : 'Titulares del sitio'}
-        </h3>
-        <FiscalData tone="light" />
-        <p>
-          Consultas sobre {kind === 'privacidad' ? 'tus datos' : 'estos términos'}: {settings.contacto.email}
-        </p>
+        {kind !== 'fiscales' && (
+          <h3 className="pt-3 text-base font-extrabold text-deep">
+            {kind === 'privacidad' ? 'Responsables del sitio' : 'Titulares del sitio'}
+          </h3>
+        )}
+        <FiscalData />
+        {kind !== 'fiscales' && (
+          <p>
+            Consultas sobre {kind === 'privacidad' ? 'tus datos' : 'estos términos'}: {settings.contacto.email}
+          </p>
+        )}
       </div>
     </Dialog>
   )
